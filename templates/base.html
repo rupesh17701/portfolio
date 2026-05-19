@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portfolio{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="glass">
+        <a href="/" class="logo">Rupesh Mishra.</a>
+        <nav>
+            <a href="/">Home</a>
+            {% for ext in config.get('extensions_list', []) %}
+                <a href="{{ ext.path }}">{{ ext.name }}</a>
+            {% endfor %}
+            <a href="/admin">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rupesh Mishra. M.Tech Student @ IIT Kanpur.</p>
+    </footer>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

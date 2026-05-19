@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Portfolio{% endblock %}
+
+{% block content %}
+<section class="animate">
+    <h1>Extension Manager</h1>
+    <p style="color: #94a3b8; margin-bottom: 2rem;">Manage your portfolio's modular features.</p>
+    
+    <div class="glass" style="padding: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Installed Extensions</h3>
+            <button class="btn" onclick="alert('Upload functionality coming soon!')">+ Upload Extension (.zip)</button>
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Route</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ext in extensions %}
+                <tr>
+                    <td><strong>{{ ext.name }}</strong></td>
+                    <td>{{ ext.description }}</td>
+                    <td><a href="{{ ext.path }}" style="color: var(--accent-color);">{{ ext.path }}</a></td>
+                    <td><span style="color: #4ade80;">Active</span></td>
+                    <td>
+                        <button style="background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 0.25rem 0.5rem; border-radius: 4px; cursor: pointer;">Disable</button>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #64748b;">No extensions installed. Drop an extension module into the 'extensions' directory.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Resume | Portfolio{% endblock %}
+
+{% block content %}
+<section class="animate">
+    <h1>Resume & Details</h1>
+    <p style="color: #94a3b8; margin-bottom: 2rem;">A comprehensive overview of my education, skills, and background.</p>
+
+    <div class="grid" style="grid-template-columns: 1fr;">
+        <div class="card glass">
+            <h3 style="color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Education</h3>
+            {% for edu in data.education %}
+            <div style="margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>{{ edu.school }}</strong>
+                    <span style="color: #94a3b8;">{{ edu.year }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>{{ edu.degree }}</span>
+                    <span>{{ edu.grade }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="card glass">
+            <h3 style="color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Technical Skills</h3>
+            <ul style="list-style-type: none; padding-left: 0;">
+                {% for category, items in data.skills.items() %}
+                <li style="margin-bottom: 0.5rem;"><strong>{{ category }}:</strong> {{ items }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 0;">
+            <div class="card glass">
+                <h3 style="color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Scholastic Achievements</h3>
+                <ul style="padding-left: 1.5rem;">
+                    {% for ach in data.achievements %}
+                    <li>{{ ach }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card glass">
+                <h3 style="color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Relevant Coursework</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    {% for course in data.coursework %}
+                    <span style="background: rgba(255,255,255,0.1); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">{{ course }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="card glass">
+                <h3 style="color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">Hobbies</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    {% for hobby in data.hobbies %}
+                    <span style="background: rgba(255,255,255,0.1); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.9rem;">{{ hobby }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
